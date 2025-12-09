@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión - ARCIS SALUD</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style - jo.css">
+
+    
+</head>
+
+<body>
+
+    <div id="login-screen">
+        <div class="login-container">
+            <img src="logo-arcis.png" alt="Logo ARCIS SALUD" class="logo">
+            <h2>Acceso al Portal</h2>
+            
+            <form id="formLogin">
+                <select id="puestoLogin" required>
+                    <option value="">Seleccionar Área/Rol...</option>
+                </select>
+                <input type="email" id="correo" placeholder="Correo electrónico" value="admin@arcis.com" required>
+                <input type="password" id="contraseña" placeholder="Contraseña" value="1234" required>
+                <button type="submit">Ingresar</button>
+            </form>
+            <p class="footer">© 2025 ARCIS SALUD</p>
+        </div>
+    </div>
+
+    <div id="dashboard-screen">
+        <div class="sidebar">
+            <h2>ARCIS SALUD</h2>
+            <ul class="menu">
+                <li class="active" onclick="mostrarVentana(event, 'pacientes')">👨‍⚕️ Pacientes</li>
+                <li onclick="mostrarVentana(event, 'prestadores')">🏥 Prestadores</li>
+                <li onclick="mostrarVentana(event, 'obras')">📋 Obras Sociales</li>
+                <li onclick="mostrarVentana(event, 'equipamiento')">🩺 Equipamiento</li>
+                <li onclick="mostrarVentana(event, 'turnero')">📅 Turnero Salud Mental</li>
+                <li onclick="mostrarVentana(event, 'admin')">🧑‍💼 Administradores</li>
+                <li onclick="mostrarVentana(event, 'informes')">📄 Informes</li> 
+                <li onclick="mostrarVentana(event, 'config')">⚙️ Configuración</li>
+                <li class="logout-btn" onclick="cerrarSesion()">🔒 Cerrar Sesión</li>
+
+            </ul>
+        </div>
+
+        <div class="content">
+            <header>
+                <span>Panel de control</span>
+                <div class="header-controls">
+                    <button id="theme-toggle" onclick="toggleTheme()"><i class="fas fa-sun"></i> Modo Claro</button>
+                    <div class="user-info">👤 Usuario Pendiente de Login</div>
+                </div>
+            </header>
+
+            <div class="main-content" id="contenido"></div>
+        </div>
+    </div>
+
+    <div id="modalPreview" class="modal" style="
+        display:none; position: fixed; top:0; left:0; width:100%; height:100%;
+        background: rgba(0,0,0,0.6); justify-content:center; align-items:center;">
+        
+        <div style="background:white; padding:20px; max-width:90%; max-height:90%; overflow:auto; border-radius:10px;">
+            <h2>Vista previa del archivo</h2>
+            <table id="previewTable" border="1" style="width:100%; border-collapse:collapse;"></table>
+
+            <div style="margin-top:15px; text-align:right;">
+                <button onclick="descargarCSV()" style="padding:8px 15px; background:#4CAF50; color:white; border:none; border-radius:5px;">Descargar</button>
+                <button onclick="cerrarPreview()" style="padding:8px 15px; background:#999; color:white; border:none; border-radius:5px;">Cancelar</button>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="modalConfirmacion" class="modal-confirm hidden">
+        <div class="modal-content">
+            <h3 id="modalTitulo"></h3>
+            <p id="modalDescripcion"></p>
+
+            <div class="modal-botones">
+                <button id="btnModalCancelar">No</button>
+                <button id="btnModalAceptar" class="ok">Sí</button>
+            </div>
+        </div>
+    </div>
+
+    <button id="manual-toggle-button" onclick="mostrarManual()" title="Abrir Manual de Usuario">
+        <i class="fas fa-question-circle"></i> Manual de Ayuda
+    </button>
+
+    <div id="modalManual" class="modal-manual hidden">
+        <div class="modal-content-manual">
+            <div class="modal-header-manual">
+                <h3>Manual de Usuario ARCIS SALUD</h3>
+                <button onclick="cerrarManual()" class="close-btn-manual">&times;</button>
+            </div>
+            <div id="manual-body" class="manual-body">
+                </div>
+        </div>
+    </div>
+    <script src="app - tesis final martes.js"></script>
+</body>
+</html>
